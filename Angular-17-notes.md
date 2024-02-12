@@ -21,6 +21,11 @@ Start a new project
 ng new [name project]
 ```
 
+Generate component
+```
+ng generate component [name component]
+```
+
 ### Struct files
 ![struct files Angular](https://github.com/RychardGutierrez/angular-course/assets/59939891/7809db77-b5ed-4054-9e97-564e8d5b3666)
 
@@ -41,10 +46,95 @@ export class AppComponent {
   city = 'New York';
 }
 ```
-In the html document
+In the HTML document
 ```
 <h3>{{ city }}</h3>
+```
+
+### Export and Import components
+![component in angular](https://github.com/RychardGutierrez/angular-course/assets/59939891/ec8a2c17-e2ea-4e88-a69d-cd61d2f84c8d)
+
+### Sentence IF and FOR
+```
+<section>
+  @if (isLoggin) {
+  <p>Welcome user: {{ username }}</p>
+  } @else{
+  <p>You need login user</p>
+  }
+</section>
+```
+```
+<ul>
+  @for (game of games; track game.id) {
+  <li>{{ game.name }}</li>
+  }
+</ul>
+```
+
+### Events and property Binding
+```
+<button (click)="onLogin()">Click to start session</button>
+  username = 'Ana';
+  isLoggin = false; // this is a state
+
+  greet() {
+    console.log('hello');
+  }
+
+  onLogin() {
+    this.isLoggin = true;
+  }
+```
+
+### Props and communication to another component
+```
+  // Father component 
+  <app-games username="{{ username }}" />
+```
 
 ```
+ // Child component
+ @Input() username = '';
+```
+
+### Comunication child to father component
+
+Father component
+```
+  favGame: String = '';
+  getFavorite(nameGame: String) {
+    this.favGame = nameGame;
+  }
+
+ <app-games
+    username="{{ username }}"
+    (addFavoriteGameEvent)="getFavorite($event)"
+  />
+
+```
+
+Child component
+```
+ @Output() addFavoriteGameEvent = new EventEmitter<String>();
+```
+
+### Defer to lazy load components
+```
+  @defer () {
+  <app-comments />
+  }
+```
+
+with placeholder on viewport
+```
+  @defer (on viewport) {
+  <app-comments />
+  } @placeholder {
+  <p>Loading...</p>
+  }
+```
+
+
 
 
