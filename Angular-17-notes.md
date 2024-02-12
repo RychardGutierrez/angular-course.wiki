@@ -131,10 +131,20 @@ with placeholder on viewport
   @defer (on viewport) {
   <app-comments />
   } @placeholder {
-  <p>Loading...</p>
+  <p>placeholder...</p>
   }
 ```
 
-
+Loading
+```
+ @defer (on viewport) {
+  <app-comments />
+  } @placeholder {
+  <p>Placeholder...</p>
+  } @loading {
+  <p>Loading...</p>
+  }
+</div>
+```
 
 
