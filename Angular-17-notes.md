@@ -12,5 +12,9 @@ Install angular cli
 Version angular
 `ng version`
 
-Star a new project
+Start a new project
 `ng new [name project]`
+
+### Struct files
+![struct files Angular](https://github.com/RychardGutierrez/angular-course/assets/59939891/7809db77-b5ed-4054-9e97-564e8d5b3666)
+
